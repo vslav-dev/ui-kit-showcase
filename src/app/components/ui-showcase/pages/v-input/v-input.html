@@ -1,117 +1,52 @@
-<div class="flex flex-row *:p-4 *:w-96">
-  <div v-style="flat-style"
-       v-theme="flat-blue"
-       class="flex flex-col gap-6">
-    <h2 class="mb-0 text-2xl font-semibold">v-input :not(.dark)</h2>
-    <ng-container *ngTemplateOutlet="inputShowcase" />
+<h1>Inputs & validation</h1>
+
+<section class="demo-section">
+  <h2>Signal Forms and autosave</h2>
+  <v-input [formField]="profile.email" type="email" inputmode="email" label="Email"
+           labelRight="Autosaves when valid" placeholder="you@example.com"
+           [isAutoSubmitEnabled]="true" [autoSubmitDelay]="700"
+           [autoSubmitResult]="result()" (inputChangedOutput)="result.set(null)"
+           (autoSubmitOutput)="save($event)">
+    <span v-prefix>&#64;</span>
+    @if (savedEmail() && savedEmail() === profile.email().value()) {
+      <v-icon v-postfix [name]="Icon.Check" [size]="4" />
+    }
+  </v-input>
+  <output aria-live="polite">{{ savedEmail() ? 'Last saved: ' + savedEmail() : 'No saved email' }}</output>
+</section>
+
+<section class="demo-section">
+  <h2>Multiline notes</h2>
+  <v-input label="Notes" [isTextarea]="true" [rows]="3" [isReadonly]="locked()"
+           [(value)]="notes" />
+  <v-checkbox [(value)]="locked">Read-only</v-checkbox>
+</section>
+
+<section class="demo-section">
+  <h2>Input types and states</h2>
+  <div class="demo-grid">
+    <v-input label="Search" placeholder="Find a document" inputmode="search">
+      <v-icon v-prefix [name]="Icon.FilterList" [size]="4" />
+    </v-input>
+    <v-input label="Password" type="password" value="example" />
+    <v-input label="Phone" type="tel" inputmode="tel" placeholder="+1 555 0100" />
+    <v-input label="Reference" [isDisabled]="true" value="DOC-018" />
+    <v-input label="Workspace ID" [isReadonly]="true" value="workspace-42" />
+    <v-input label="Attachment URL" type="url" value="example" errorMessage="Enter a complete URL"
+             [invalid]="true" />
   </div>
+</section>
 
-  <div v-style="flat-style"
-       v-theme="flat-blue"
-       class="dark flex flex-col gap-6">
-    <h2 class="mb-0 text-2xl font-semibold">v-input .dark</h2>
-    <ng-container *ngTemplateOutlet="inputShowcase" />
+<section class="demo-section">
+  <h2>Numeric input with units</h2>
+  <div class="demo-grid">
+    <v-input label="Budget" type="number" inputmode="decimal" textAlign="right"
+             [paddingX]="2" [borderRadius]="4" value="120">
+      <span v-prefix>$</span><span v-postfix>USD</span>
+    </v-input>
+    <v-input label="Discount" labelRight="Optional" type="number" inputmode="decimal"
+             textAlign="center" [fontWeight]="600" value="15">
+      <span v-postfix>%</span>
+    </v-input>
   </div>
-</div>
-
-<ng-template #inputShowcase>
-  <section class="my-0">
-    <h3 class="my-0 text-xl font-semibold">Basic Inputs</h3>
-    <div class="flex flex-col gap-4">
-
-      <v-input class="w-48"
-               [placeholder]="'Enter text...'" />
-
-      <v-input [isDisabled]="true"
-               [placeholder]="'Disabled input'" />
-
-      <v-input [isReadonly]="true"
-               [placeholder]="'Readonly input'" />
-
-    </div>
-  </section>
-
-  <section>
-    <h3 class="text-xl font-semibold">Auto Submit</h3>
-    <div class="flex flex-col gap-3">
-      <v-input [label]="'Auto submit input'"
-               [placeholder]="'Start typing...'"
-               [isAutoSubmitEnabled]="true"
-               [autoSubmitDelay]="2500"
-               [autoSubmitResult]="autoSubmitResult$$()"
-               (onAutoSubmit)="handleAutoSubmit($event)" />
-
-      @if (autoSubmitStatusText$$()) {
-        <p class="text-slate-600 text-sm">{{ autoSubmitStatusText$$() }}</p>
-      }
-    </div>
-  </section>
-
-  <section>
-    <h3 class="text-xl font-semibold">Input Types</h3>
-    <form [formGroup]="form"
-          class="flex flex-col gap-4">
-
-      <v-input formControlName="username"
-               [label]="'Username'"
-               [placeholder]="'Enter your username'" />
-
-      <v-input formControlName="email"
-               [label]="'Email'"
-               [placeholder]="'example@email.com'"
-               [type]="'email'" />
-
-      <v-input formControlName="password"
-               [label]="'Password'"
-               [placeholder]="'Enter password'"
-               [type]="'password'" />
-
-      <v-input formControlName="disabled"
-               [label]="'Disabled Field'"
-               [placeholder]="'This field is disabled'" />
-
-      <v-input formControlName="error"
-               [label]="'Field with Error'"
-               [placeholder]="'Enter something'" />
-
-    </form>
-  </section>
-
-  <section>
-    <h3 class="text-xl font-semibold">Inputs with Prefix/Postfix</h3>
-    <div class="flex flex-col gap-4"
-         [formGroup]="form">
-      <v-input formControlName="testInput">
-        <span v-prefix
-              class="px-2">$</span>
-        <button v-postfix
-                type="button"
-                class="w-7 h-7">🔍</button>
-      </v-input>
-
-      <v-input formControlName="testInput">
-        <v-button class="v-link v-link-static mr-2"
-                  v-prefix
-                  [bgOpacity]="0.5"
-                  [padding]="0"
-                  (click)="consoleLogFormValue()">
-          <v-icon [name]="Icon.Close"
-                  [size]="8" />
-        </v-button>
-        <button v-postfix
-                type="button"
-                class="w-7 h-7">🔍</button>
-      </v-input>
-    </div>
-  </section>
-
-  <section>
-    <h3 class="text-xl font-semibold">Textarea</h3>
-    <div class="flex flex-col gap-4">
-      <v-input [label]="'Description'"
-               [placeholder]="'Enter description...'"
-               [isTextarea]="true"
-               [rows]="4" />
-    </div>
-  </section>
-</ng-template>
+</section>

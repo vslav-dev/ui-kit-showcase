@@ -1,140 +1,105 @@
-<div class="flex flex-row *:p-4 *:w-96">
-  <div v-style="flat-style"
-       v-theme="flat-blue"
-       class="flex flex-col gap-6">
-    <h2 class="mb-0 text-2xl font-semibold">v-slider :not(.dark)</h2>
-    <ng-container *ngTemplateOutlet="sliderShowcase" />
-  </div>
+<h1>Sliders</h1>
 
-  <div v-style="flat-style"
-       v-theme="flat-blue"
-       class="dark flex flex-col gap-6">
-    <h2 class="mb-0 text-2xl font-semibold">v-slider .dark</h2>
-    <ng-container *ngTemplateOutlet="sliderShowcase" />
-  </div>
-</div>
+<section class="demo-section">
+  <h2>Single value</h2>
+  <v-slider aria-label="Volume" [(value)]="volume" [valueList]="steps" [isDisabled]="locked()"
+            barStyle="raised" [height]="4" />
+  <output>Volume: {{ volume() }}%</output>
+  <v-checkbox [(value)]="locked">Lock volume</v-checkbox>
+</section>
 
-<ng-template #sliderShowcase>
-  <section class="my-0">
-    <h3 class="my-0 text-xl font-semibold">Single Value</h3>
-    <div class="flex flex-col gap-4">
+<section class="demo-section">
+  <h2>Signed range</h2>
+  <v-slider aria-label="Temperature range" [min]="-20" [max]="40" [minSpan]="5"
+            [isRange]="true" [isTouchMode]="true" barStyle="inset" [(range)]="temperature" />
+  <output>{{ temperature()[0].toFixed(0) }} °C to {{ temperature()[1].toFixed(0) }} °C</output>
+</section>
+
+<section class="demo-section">
+  <h2>Discrete date range</h2>
+  <v-slider aria-label="Report dates" [isRange]="true" [valueList]="dates"
+            [thumbBorderRadius]="1" [(range)]="period" />
+  <output>{{ formatDate(period()[0]) }} – {{ formatDate(period()[1]) }}</output>
+</section>
+
+<section class="demo-section">
+  <h2>Slider Colors</h2>
+  <div class="flex flex-col gap-4">
+    <div class="flex flex-col gap-2">
+      <p class="text-sm">Default (Primary)</p>
       <v-slider [min]="0"
                 [max]="100"
-                [barStyle]="ProgressBarStyle.Flat"
-                [value]="singleValue$$()"
-                (valueChange)="singleValue$$.set($event)" />
-      <div class="text-sm">Value: {{ singleValue$$() }}</div>
+                [value]="singleValue()"
+                (valueChange)="singleValue.set($event)" />
     </div>
-  </section>
 
-  <section>
-    <h3 class="text-xl font-semibold">Slider Colors</h3>
-    <div class="flex flex-col gap-4">
-      <div class="flex flex-col gap-2">
-        <p class="text-sm">Default (Primary)</p>
-        <v-slider [min]="0"
-                  [max]="100"
-                  [value]="singleValue$$()"
-                  (valueChange)="singleValue$$.set($event)" />
-      </div>
-
-      <div class="flex flex-col gap-2">
-        <p class="text-sm">.v-primary</p>
-        <v-slider class="v-primary"
-                  [min]="0"
-                  [max]="100"
-                  [value]="singleValue$$()"
-                  (valueChange)="singleValue$$.set($event)" />
-      </div>
-
-      <div class="flex flex-col gap-2">
-        <p class="text-sm">.v-accent</p>
-        <v-slider class="v-accent"
-                  [min]="0"
-                  [max]="100"
-                  [value]="singleValue$$()"
-                  (valueChange)="singleValue$$.set($event)" />
-      </div>
-
-      <div class="flex flex-col gap-2">
-        <p class="text-sm">.v-danger</p>
-        <v-slider class="v-danger"
-                  [min]="0"
-                  [max]="100"
-                  [value]="singleValue$$()"
-                  (valueChange)="singleValue$$.set($event)" />
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h3 class="text-xl font-semibold">Range</h3>
-    <div class="flex flex-col gap-4">
-      <v-slider [isRange]="true"
+    <div class="flex flex-col gap-2">
+      <p class="text-sm">.v-primary</p>
+      <v-slider class="v-primary"
                 [min]="0"
                 [max]="100"
-                [barStyle]="ProgressBarStyle.Inset"
-                [range]="rangeValue$$()"
-                (rangeChange)="rangeValue$$.set($event)" />
-      <div class="text-sm">Range: {{ rangeValue$$()[0] }} – {{ rangeValue$$()[1] }}</div>
+                [value]="singleValue()"
+                (valueChange)="singleValue.set($event)" />
     </div>
-  </section>
 
-  <section>
-    <h3 class="text-xl font-semibold">Range with squarish thumbs</h3>
-    <div class="flex flex-col gap-4">
-      <v-slider [isRange]="true"
-                [isTouchMode]="true"
+    <div class="flex flex-col gap-2">
+      <p class="text-sm">.v-accent</p>
+      <v-slider class="v-accent"
                 [min]="0"
                 [max]="100"
-                [thumbBorderRadius]="2"
-                [thumbSize]="7"
-                [barStyle]="ProgressBarStyle.Inset"
-                [range]="rangeValue$$()"
-                (rangeChange)="rangeValue$$.set($event)" />
-      <div class="text-sm">Range: {{ rangeValue$$()[0] }} – {{ rangeValue$$()[1] }}</div>
+                [value]="singleValue()"
+                (valueChange)="singleValue.set($event)" />
     </div>
-  </section>
 
-  <section>
-    <h3 class="text-xl font-semibold">Range with squarish thumbs (dates)</h3>
-    <div class="flex flex-col gap-4">
-      <v-slider [valueList]="dateValues"
-                [isRange]="true"
-                [isTouchMode]="true"
-                [thumbBorderRadius]="2"
-                [thumbSize]="7"
-                [barStyle]="ProgressBarStyle.Inset"
-                [range]="dateRange$$()"
-                (rangeChange)="dateRange$$.set($event)" />
-      <div class="text-sm">Range: {{ formatDate(dateRange$$()[0]) }} – {{ formatDate(dateRange$$()[1]) }}</div>
-    </div>
-  </section>
-
-  <section>
-    <h3 class="text-xl font-semibold">Range With Negative Values</h3>
-    <div class="flex flex-col gap-4">
-      <v-slider [isRange]="true"
-                [min]="-100"
+    <div class="flex flex-col gap-2">
+      <p class="text-sm">.v-danger</p>
+      <v-slider class="v-danger"
+                [min]="0"
                 [max]="100"
-                [thumbBorderRadius]="2"
-                [barStyle]="ProgressBarStyle.Raised"
-                [range]="rangeNegativeValue$$()"
-                (rangeChange)="rangeNegativeValue$$.set($event)" />
-      <div class="text-sm">Range: {{ rangeNegativeValue$$()[0] }} – {{ rangeNegativeValue$$()[1] }}</div>
+                [value]="singleValue()"
+                (valueChange)="singleValue.set($event)" />
     </div>
-  </section>
+  </div>
+</section>
 
-  <section>
-    <h3 class="text-xl font-semibold">Custom Size</h3>
-    <div class="flex flex-col gap-4">
-      <v-slider [min]="0"
-                [max]="100"
-                [height]="4"
-                [thumbSize]="8"
-                [barStyle]="ProgressBarStyle.Raised"
-                [value]="singleValue$$()"
-                (valueChange)="singleValue$$.set($event)" />
-    </div>
-  </section>
-</ng-template>
+<section class="demo-section">
+  <h2>Range</h2>
+  <div class="flex flex-col gap-4">
+    <v-slider [isRange]="true"
+              [min]="0"
+              [max]="100"
+              [barStyle]="ProgressBarStyle.Inset"
+              [range]="rangeValue()"
+              (rangeChange)="rangeValue.set($event)" />
+    <div class="text-sm">Range: {{ rangeValue()[0] }} – {{ rangeValue()[1] }}</div>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2>Range with squarish thumbs</h2>
+  <div class="flex flex-col gap-4">
+    <v-slider [isRange]="true"
+              [isTouchMode]="true"
+              [min]="0"
+              [max]="100"
+              [thumbBorderRadius]="2"
+              [thumbSize]="7"
+              [barStyle]="ProgressBarStyle.Inset"
+              [range]="rangeValue()"
+              (rangeChange)="rangeValue.set($event)" />
+    <div class="text-sm">Range: {{ rangeValue()[0] }} – {{ rangeValue()[1] }}</div>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2>Custom Size</h2>
+  <div class="flex flex-col gap-4">
+    <v-slider [min]="0"
+              [max]="100"
+              [height]="4"
+              [thumbSize]="8"
+              [barStyle]="ProgressBarStyle.Raised"
+              [value]="singleValue()"
+              (valueChange)="singleValue.set($event)" />
+  </div>
+</section>

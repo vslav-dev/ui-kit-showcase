@@ -1,0 +1,59 @@
+<h1>Color, date & time pickers</h1>
+
+<section class="demo-section">
+  <h2>Color</h2>
+  <v-color-picker [presets]="colors" [swatchSize]="8" [(value)]="color" />
+  <output class="demo-actions">
+    <span class="demo-swatch" [style.background]="color()"></span>{{ color() }}
+  </output>
+</section>
+
+<section class="demo-section">
+  <h2>Date and time wheels</h2>
+  <v-checkbox [(value)]="french">Use French picker labels</v-checkbox>
+  <div class="demo-grid">
+    <div class="demo-section">
+      <span>Date</span>
+      <v-date-wheel-input [yearRange]="5" [(value)]="date" />
+      <output>{{ date() || 'Today' }}</output>
+    </div>
+    <div class="demo-section">
+      <span>Time</span>
+      <v-wheel-input [segments]="timeSegments" [(values)]="time" />
+      <output>{{ time()['hour'] }}:{{ time()['minute'] }}</output>
+    </div>
+    <div class="demo-section">
+      <span>Time zone</span>
+      <v-wheel-select [items]="zones" [visibleRows]="3" [(value)]="zone" />
+      <output>{{ zone() }}</output>
+    </div>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2>Presets and swatch sizes</h2>
+  <div class="demo-grid">
+    <div class="variant-row">
+      <h3>Default palette</h3>
+      <v-color-picker [swatchSize]="5" [gap]="1" [(value)]="color" />
+    </div>
+    <div class="variant-row">
+      <h3>Grayscale</h3>
+      <v-color-picker [presets]="monochrome" [swatchSize]="9" [(value)]="color" />
+    </div>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2>Preset and locked wheels</h2>
+  <div class="demo-grid">
+    <div class="variant-row">
+      <h3>Locked appointment</h3>
+      <v-date-wheel-input value="2026-12-17" [isDisabled]="true" />
+    </div>
+    <div class="variant-row">
+      <h3>One-hour slots</h3>
+      <v-wheel-select [items]="hours" [visibleRows]="7" value="09" />
+    </div>
+  </div>
+</section>

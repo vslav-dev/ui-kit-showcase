@@ -1,16 +1,5 @@
-<nav class="flex flex-col h-screen gap-2 pt-2 pb-2 pl-2 pr-2">
-
-  <div class="flex flex-col gap-2">
-    @for (button of uiShowcaseButtons$$(); track button.id) {
-      <v-button class="v-link menu-item"
-                [class.v-primary]="button.selected"
-                [width]="'100%'"
-                [padding]="2"
-                [textAlign]="'left'"
-                (click)="navigateToLink(button.id)">
-        {{ button.id }}
-      </v-button>
-    }
-  </div>
-
+<nav aria-label="Showcase pages">
+  @for (page of pages; track page.path) {
+    <a [routerLink]="['/', page.path]" routerLinkActive="active" ariaCurrentWhenActive="page">{{ page.label }}</a>
+  }
 </nav>

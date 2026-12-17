@@ -1,155 +1,36 @@
-<div class="flex flex-row *:w-full">
-  <div v-style="flat-style"
-       v-theme="flat-blue"
-       class="flex flex-col gap-6">
-    <h2 class="p-4 mb-0 text-2xl font-semibold">home :not(.dark)</h2>
-    <ng-container *ngTemplateOutlet="homePage" />
-  </div>
+<h1>Tonal surfaces</h1>
 
-  <div v-style="flat-style"
-       v-theme="flat-blue"
-       class="dark flex flex-col gap-6">
-    <h2 class="p-4 mb-0 text-2xl font-semibold">home .dark</h2>
-    <ng-container *ngTemplateOutlet="homePage" />
-  </div>
+<div class="demo-actions">
+  <p class="demo-muted">Compare four surface blends in the active theme.</p>
+  <v-button class="v-flat" (clickOutput)="reset()">Reset</v-button>
 </div>
 
-<ng-template #homePage>
-  <!-- <div class="flex flex-col gap-4">
-    <div class="bg-[var(--color-surface-level-1)]">menu</div>
-    <div class="flex gap-4">
-      <div class="bg-[var(--color-surface-level-1)]">submenu</div>
-      <div class="">content</div>
+<section class="demo-grid">
+  @for (control of controls; track control.level) {
+    <div class="tone-sample demo-section">
+      <h2>Level {{ control.level }}</h2>
+      <div class="tone-swatch" [style.background]="background(control.level)"></div>
+      @for (weight of control.weights; track weight.key) {
+        <div class="demo-section">
+          <span>{{ weight.label }} · {{ settings()[weight.key] }}%</span>
+          <v-slider [attr.aria-label]="weight.label + ' weight for level ' + control.level"
+                    [valueList]="steps" [value]="settings()[weight.key]" (valueChange)="update(weight.key, $event)" />
+        </div>
+      }
     </div>
-  </div> -->
+  }
+</section>
 
-  <div #container
-       class="flex flex-col gap-4 p-6 rounded-lg"
-       [style.background]="level0Color$$()">
-    <div class="flex items-center justify-between">
-      <h3 class="mb-0 text-lg font-semibold">Surface Level Color Tuner</h3>
-      <v-button (click)="resetToDefaults()">Reset to Default</v-button>
-    </div>
-
-    <div class="flex items-center gap-4">
-      <div class="flex items-center justify-center w-24 text-sm font-semibold">Level 0</div>
-
-      <div class="color-tuner flex-1">
-        <div class="slider-control">
-          <div class="slider-label">
-            <span>{{ isDark$$() ? 'Black' : 'White' }}</span>
-            <span class="slider-value">{{ level0Base$$() }}%</span>
-          </div>
-          <v-slider [valueList]="percentValues"
-                    [barStyle]="ProgressBarStyle.Flat"
-                    [value]="level0Base$$()"
-                    (valueChange)="level0Base$$.set($event)" />
-        </div>
-
-        <div class="slider-control">
-          <div class="slider-label">
-            <span>Primary</span>
-            <span class="slider-value">{{ level0Primary$$() }}%</span>
-          </div>
-          <v-slider [valueList]="percentValues"
-                    [barStyle]="ProgressBarStyle.Flat"
-                    [value]="level0Primary$$()"
-                    (valueChange)="level0Primary$$.set($event)" />
-        </div>
-      </div>
-    </div>
-
-    <div class="flex flex-col gap-4 p-4 rounded-lg"
-         [style.background]="level1Color$$()">
-      <div class="flex items-center gap-4">
-        <div class="flex items-center justify-center w-24 text-sm font-semibold">Level 1</div>
-
-        <div class="color-tuner flex-1">
-          <div class="slider-control">
-            <div class="slider-label">
-              <span>{{ isDark$$() ? 'Black' : 'White' }}</span>
-              <span class="slider-value">{{ level1Base$$() }}%</span>
-            </div>
-            <v-slider [valueList]="percentValues"
-                      [barStyle]="ProgressBarStyle.Flat"
-                      [value]="level1Base$$()"
-                      (valueChange)="level1Base$$.set($event)" />
-          </div>
-
-          <div class="slider-control">
-            <div class="slider-label">
-              <span>Primary</span>
-              <span class="slider-value">{{ level1Primary$$() }}%</span>
-            </div>
-            <v-slider [valueList]="percentValues"
-                      [barStyle]="ProgressBarStyle.Flat"
-                      [value]="level1Primary$$()"
-                      (valueChange)="level1Primary$$.set($event)" />
-          </div>
-        </div>
-      </div>
-
-      <div class="flex flex-col gap-4 p-4 rounded-lg"
-           [style.background]="level2Color$$()">
-        <div class="flex items-center gap-4">
-          <div class="flex items-center justify-center w-24 text-sm font-semibold">Level 2</div>
-
-          <div class="color-tuner flex-1">
-            <div class="slider-control">
-              <div class="slider-label">
-                <span>{{ isDark$$() ? 'Black' : 'White' }}</span>
-                <span class="slider-value">{{ level2Base$$() }}%</span>
-              </div>
-              <v-slider [valueList]="percentValues"
-                        [barStyle]="ProgressBarStyle.Flat"
-                        [value]="level2Base$$()"
-                        (valueChange)="level2Base$$.set($event)" />
-            </div>
-
-            <div class="slider-control">
-              <div class="slider-label">
-                <span>Primary</span>
-                <span class="slider-value">{{ level2Primary$$() }}%</span>
-              </div>
-              <v-slider [valueList]="percentValues"
-                        [barStyle]="ProgressBarStyle.Flat"
-                        [value]="level2Primary$$()"
-                        (valueChange)="level2Primary$$.set($event)" />
-            </div>
-          </div>
-        </div>
-
-        <div class="flex flex-col gap-4 p-4 rounded-lg"
-             [style.background]="level3Color$$()">
-          <div class="flex items-center gap-4">
-            <div class="flex items-center justify-center w-24 text-sm font-semibold">Level 3</div>
-
-            <div class="color-tuner flex-1">
-              <div class="slider-control">
-                <div class="slider-label">
-                  <span>{{ isDark$$() ? 'Black' : 'White' }}</span>
-                  <span class="slider-value">{{ level3Base$$() }}%</span>
-                </div>
-                <v-slider [valueList]="percentValues"
-                          [barStyle]="ProgressBarStyle.Flat"
-                          [value]="level3Base$$()"
-                          (valueChange)="level3Base$$.set($event)" />
-              </div>
-
-              <div class="slider-control">
-                <div class="slider-label">
-                  <span>Primary</span>
-                  <span class="slider-value">{{ level3Primary$$() }}%</span>
-                </div>
-                <v-slider [valueList]="percentValues"
-                          [barStyle]="ProgressBarStyle.Flat"
-                          [value]="level3Primary$$()"
-                          (valueChange)="level3Primary$$.set($event)" />
-              </div>
-            </div>
-          </div>
-        </div>
+<section class="demo-section">
+  <h2>Nested surfaces</h2>
+  <div class="tone-layer" [style.background]="background(0)">
+    <span>Page</span>
+    <div class="tone-layer" [style.background]="background(1)">
+      <span>Panel</span>
+      <div class="tone-layer" [style.background]="background(2)">
+        <span>Card</span>
+        <div class="tone-layer" [style.background]="background(3)">Inset</div>
       </div>
     </div>
   </div>
-</ng-template>
+</section>

@@ -1,204 +1,70 @@
-<div class="flex flex-row *:p-4 *:max-w-max">
-  <div v-style="flat-style"
-       v-theme="flat-blue"
-       class="flex flex-col gap-6">
-    <h2 class="mb-0 text-2xl font-semibold">v-modal :not(.dark)</h2>
-    <ng-container *ngTemplateOutlet="modalShowcase" />
+<h1>Dialogs & notifications</h1>
+
+<section class="demo-section">
+  <h2>Export dialog</h2>
+  <div class="demo-actions">
+    <v-checkbox [(value)]="dimmed">Dim backdrop</v-checkbox>
+    <v-checkbox [(value)]="longContent">Include scrollable content</v-checkbox>
   </div>
-
-  <div v-style="flat-style"
-       v-theme="flat-blue"
-       class="dark flex flex-col gap-6">
-    <h2 class="mb-0 text-2xl font-semibold">v-modal .dark</h2>
-    <ng-container *ngTemplateOutlet="modalShowcase" />
+  <div class="demo-actions">
+    <v-button class="v-primary" (clickOutput)="open.set(true)">Open export dialog</v-button>
   </div>
-</div>
-
-<ng-template #modalShowcase>
-  <section class="my-0">
-    <h3 class="my-0 text-xl font-semibold">Basic Modal</h3>
-    <v-button class="v-raised"
-              [paddingX]="4"
-              (click)="openModal('basic')">
-      Open Basic Modal
-    </v-button>
-
-    @if (isModalOpen === 'basic') {
-      <v-modal [isOpen]="true"
-               (onClose)="closeModal()">
-        <div class="flex flex-col gap-4">
-          <h2 class="text-xl font-semibold">Modal Title</h2>
-          <p>This is a basic modal with simple content.</p>
-          <v-button class="v-danger"
-                    [paddingX]="4"
-                    (onClick)="closeModal()">Close</v-button>
-        </div>
-      </v-modal>
-    }
-  </section>
-
-  <section>
-    <h3 class="text-xl font-semibold">Modal with Header and Footer</h3>
-    <v-button class="v-raised"
-              [paddingX]="4"
-              (click)="openModal('headerFooter')">
-      Open Modal with Sections
-    </v-button>
-
-    @if (isModalOpen === 'headerFooter') {
-      <v-modal [isOpen]="true"
-               [width]="'500px'"
-               [borderRadius]="3"
-               (onClose)="closeModal()">
-        <div v-header>
-          <h3 class="m-0">Modal Header</h3>
-        </div>
-
-        <div class="p-4 flex flex-col gap-2">
-          <p>Content in the main body of the modal.</p>
-          <p>You can add any content here.</p>
-        </div>
-
-        <div v-footer
-             class="flex justify-end gap-2">
-          <v-button class="v-flat"
-                    [paddingX]="4"
-                    (onClick)="closeModal()">Cancel</v-button>
-          <v-button class="v-danger"
-                    [paddingX]="4"
-                    (onClick)="closeModal()">Confirm</v-button>
-        </div>
-      </v-modal>
-    }
-  </section>
-
-  <section>
-    <h3 class="text-xl font-semibold">Modal with Long Content</h3>
-    <v-button class="v-raised"
-              [paddingX]="4"
-              (click)="openModal('longContent')">
-      Open Modal with Scrollable Content
-    </v-button>
-
-    @if (isModalOpen === 'longContent') {
-      <v-modal [isOpen]="true"
-               [width]="'500px'"
-               [borderRadius]="3"
-               (onClose)="closeModal()">
-        <div v-header>
-          <h3 class="m-0">Long Content Modal</h3>
-        </div>
-
-        <div class="p-4">
-          <v-button class="v-raised"
-                    [paddingX]="4"
-                    (onClick)="isShowLongContent = !isShowLongContent">
-            {{ isShowLongContent ? 'Hide' : 'Show' }} long content
-          </v-button>
-        </div>
-
-        @if (isShowLongContent) {
-          <div class="h-249.75 flex flex-col justify-end p-4">
-            Really loooooong content that requires scrolling
-          </div>
-        }
-
-        <div v-footer
-             class="flex justify-end">
-          <v-button class="v-danger"
-                    [paddingX]="4"
-                    (onClick)="closeModal()">
-            Close
-          </v-button>
-        </div>
-      </v-modal>
-    }
-  </section>
-
-  <section>
-    <h3 class="text-xl font-semibold">Modal with Dropdown</h3>
-    <v-button class="v-raised"
-              [paddingX]="4"
-              (click)="openModal('dropdown')">
-      Open Modal with Dropdown
-    </v-button>
-
-    @if (isModalOpen === 'dropdown') {
-      <v-modal [isOpen]="true"
-               [width]="'500px'"
-               [borderRadius]="3"
-               (onClose)="closeModal()">
-        <div v-header>
-          <h3 class="m-0">Select Item</h3>
-        </div>
-
-        <div class="p-4 flex flex-col gap-4">
-          <v-dropdown label="Select Food Item"
-                      placeholder="Search food items"
-                      class="w-full"
-                      [items]="foodItems"
-                      [minDropdownWidth]="'300px'"
-                      [expandDirection]="ddExpandDirection.Left"
-                      (onSelectionChanged)="onFoodItemChange($event)" />
-
-          @if (selectedFoodItem) {
-            <p>Selected: <strong>{{ selectedFoodItem }}</strong></p>
+  <v-modal [isOpen]="open()" [isCloseButtonVisible]="true" [isBackdropDimmed]="dimmed()"
+           width="min(100vw, 32rem)" [padding]="4" [borderRadius]="4" (closeOutput)="open.set(false)">
+    <h2 v-header>Export report</h2>
+    <div class="demo-section">
+      <v-dropdown label="Format" mode="select" [items]="formats" [(value)]="format" />
+      @if (longContent()) {
+        <ol>
+          @for (row of reportRows; track row) {
+            <li>Report row {{ row }}</li>
           }
-        </div>
-
-        <div v-footer
-             class="flex justify-end">
-          <v-button class="v-danger"
-                    [paddingX]="4"
-                    (onClick)="closeModal()">
-            Close
-          </v-button>
-        </div>
-      </v-modal>
-    }
-  </section>
-
-  <section>
-    <h3 class="text-xl font-semibold">Custom Width and Border Radius</h3>
-    <div class="flex flex-wrap gap-4">
-      <v-button class="v-raised"
-                [paddingX]="4"
-                (click)="openModal('small')">
-        Small Modal (300px)
-      </v-button>
-      <v-button class="v-raised"
-                [paddingX]="4"
-                (click)="openModal('large')">
-        Large Modal (800px)
-      </v-button>
+        </ol>
+      }
     </div>
+    <div v-footer class="demo-actions">
+      <v-button class="v-flat" (clickOutput)="open.set(false)">Cancel</v-button>
+      <v-button class="v-primary" (clickOutput)="exportReport()">Export</v-button>
+    </div>
+  </v-modal>
+</section>
 
-    @if (isModalOpen === 'small') {
-      <v-modal [isOpen]="true"
-               [width]="'300px'"
-               [borderRadius]="1"
-               (onClose)="closeModal()">
-        <div class="p-4 flex flex-col gap-4">
-          <p>Small modal with custom width</p>
-          <v-button class="v-danger"
-                    [paddingX]="4"
-                    (onClick)="closeModal()">Close</v-button>
-        </div>
-      </v-modal>
-    }
+<section class="demo-section">
+  <h2>Toast states</h2>
+  <div class="demo-actions">
+    <label>Type
+      <select #type (change)="toastType.set(toastTypes[type.selectedIndex] ?? 'info')">
+        @for (option of toastTypes; track option) {
+          <option [selected]="option === toastType()">{{ option }}</option>
+        }
+      </select>
+    </label>
+    <v-checkbox [(value)]="pending">Pending</v-checkbox>
+    <v-button class="v-flat" (clickOutput)="toastMessage.set('Notification preview')">Show toast</v-button>
+  </div>
+  @if (toastMessage(); as message) {
+    <v-toast role="status" [type]="toastType()" [message]="message" [isPending]="pending()"
+             [isCloseButtonVisible]="true" (closeOutput)="toastMessage.set('')" />
+  }
+</section>
 
-    @if (isModalOpen === 'large') {
-      <v-modal [isOpen]="true"
-               [width]="'800px'"
-               [borderRadius]="5"
-               (onClose)="closeModal()">
-        <div class="p-4 flex flex-col gap-4">
-          <p>Large modal with custom width and larger border radius</p>
-          <v-button class="v-danger"
-                    [paddingX]="4"
-                    (onClick)="closeModal()">Close</v-button>
-        </div>
-      </v-modal>
+<section class="demo-section">
+  <h2>Dialog sizes and roles</h2>
+  <div class="demo-actions">
+    @for (item of dialogExamples; track item.title) {
+      <v-button [class]="item.buttonClass" (clickOutput)="example.set(item)">{{ item.title }}</v-button>
     }
-  </section>
-</ng-template>
+  </div>
+  @if (example(); as item) {
+    <v-modal [isOpen]="true" [width]="item.width" [borderRadius]="item.radius"
+             [isBackdropDimmed]="item.dimmed" [isCloseButtonVisible]="true"
+             [padding]="4" (closeOutput)="example.set(null)">
+      <h2 v-header>{{ item.title }}</h2>
+      <p>{{ item.message }}</p>
+      <div v-footer class="demo-actions">
+        <v-button class="v-flat" (clickOutput)="example.set(null)">Cancel</v-button>
+        <v-button [class]="item.buttonClass" (clickOutput)="confirmExample(item)">{{ item.action }}</v-button>
+      </div>
+    </v-modal>
+  }
+</section>

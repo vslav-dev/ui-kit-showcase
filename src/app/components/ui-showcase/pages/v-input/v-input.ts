@@ -1,63 +1,29 @@
-import { NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { VButton } from '@ui-kit/components/v-button/v-button';
-import { IconName, VIcon } from '@ui-kit/components/v-icon/v-icon';
+import { Component, signal } from '@angular/core';
+import { email, form, FormField, required } from '@angular/forms/signals';
 import { VInput, VInputAutoSubmitResult } from '@ui-kit/components/v-input/v-input';
+import { VIcon, IconName } from '@ui-kit/components/v-icon/v-icon';
+import { VCheckbox } from '@ui-kit/components/v-checkbox/v-checkbox';
 
 @Component({
   selector: 'v-input-page',
   templateUrl: './v-input.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgTemplateOutlet, VInput, ReactiveFormsModule, VButton, VIcon],
+  imports: [FormField, VInput, VIcon, VCheckbox],
 })
 export class VInputPage {
   protected readonly Icon = IconName;
-  protected readonly autoSubmitResult$$ = signal<VInputAutoSubmitResult | null>(null);
-  protected readonly autoSubmitStatusText$$ = signal('');
-
-  private autoSubmitResponseTimeoutId: ReturnType<typeof setTimeout> | null = null;
-  private autoSubmitResetTimeoutId: ReturnType<typeof setTimeout> | null = null;
-
-  protected readonly form = new FormGroup({
-    testInput: new FormControl(''),
-    username: new FormControl('', Validators.required),
-    email: new FormControl('', [Validators.required, Validators.email]),
-    password: new FormControl('', Validators.required),
-    disabled: new FormControl({ value: '', disabled: true }),
-    error: new FormControl('', Validators.required),
+  private readonly data = signal({ email: '' });
+  protected readonly profile = form(this.data, (path) => {
+    required(path.email, { message: 'Enter an email address' });
+    email(path.email, { message: 'Enter a valid email address' });
   });
+  protected readonly result = signal<VInputAutoSubmitResult | null>(null);
+  protected readonly savedEmail = signal('');
+  protected readonly notes = signal('These notes can be locked.');
+  protected readonly locked = signal(false);
 
-  protected consoleLogFormValue(): void {
-    console.log(this.form.value);
-  }
-
-  protected handleAutoSubmit(value: string | number | null): void {
-    if (this.autoSubmitResponseTimeoutId) {
-      clearTimeout(this.autoSubmitResponseTimeoutId);
-    }
-
-    if (this.autoSubmitResetTimeoutId) {
-      clearTimeout(this.autoSubmitResetTimeoutId);
-    }
-
-    this.autoSubmitResult$$.set(null);
-    this.autoSubmitStatusText$$.set('Submitting...');
-
-    const minResponseDelayMs = 500;
-    const maxResponseDelayMs = 2000;
-    const responseDelayRangeMs = maxResponseDelayMs - minResponseDelayMs + 1;
-    const responseDelay = Math.floor(Math.random() * responseDelayRangeMs) + minResponseDelayMs;
-
-    this.autoSubmitResponseTimeoutId = setTimeout(() => {
-      const isSuccess = Math.random() < 0.5;
-
-      this.autoSubmitResult$$.set(isSuccess ? VInputAutoSubmitResult.Success : VInputAutoSubmitResult.Error);
-      this.autoSubmitStatusText$$.set(isSuccess ? 'Auto submit succeeded' : 'Auto submit failed');
-
-      this.autoSubmitResetTimeoutId = setTimeout(() => {
-        this.autoSubmitResult$$.set(null);
-      }, 3000);
-    }, responseDelay);
+  protected save(value: string | number | null): void {
+    if (typeof value !== 'string' || this.profile.email().invalid()) return;
+    this.savedEmail.set(value);
+    this.result.set(VInputAutoSubmitResult.Success);
   }
 }

@@ -1,119 +1,113 @@
-<div class="flex flex-row *:p-4 *:max-w-max">
-  <div v-style="flat-style"
-       v-theme="flat-blue"
-       class="flex flex-col gap-6">
-    <h2 class="mb-0 text-2xl font-semibold">v-checkbox :not(.dark)</h2>
-    <ng-container *ngTemplateOutlet="checkboxShowcase" />
+<h1>Checkbox & switch</h1>
+
+<section class="demo-section">
+  <h2>Notification preferences</h2>
+  <v-checkbox [(value)]="notifications" mode="switch" labelPosition="left"
+              [switchWidth]="12" [thumbSize]="4">Notifications</v-checkbox>
+  <v-checkbox [(value)]="digest" [isDisabled]="!notifications()" [borderRadius]="1">
+    Weekly digest
+  </v-checkbox>
+  <output>{{ notifications() && digest() ? 'Weekly digest enabled' : 'Weekly digest paused' }}</output>
+</section>
+
+<section class="demo-section">
+  <h2>Checkbox States</h2>
+  <div class="flex flex-col gap-4">
+    <v-checkbox [value]="basicChecked()"
+                (valueChange)="basicChecked.set($event)">
+      Checked
+    </v-checkbox>
+
+    <v-checkbox [value]="basicUnchecked()"
+                (valueChange)="basicUnchecked.set($event)">
+      Unchecked
+    </v-checkbox>
+
+    <v-checkbox [isDisabled]="true"
+                [value]="true">
+      Disabled checked
+    </v-checkbox>
+
+    <v-checkbox [isDisabled]="true"
+                [value]="false">
+      Disabled unchecked
+    </v-checkbox>
   </div>
+</section>
 
-  <div v-style="flat-style"
-       v-theme="flat-blue"
-       class="dark flex flex-col gap-6">
-    <h2 class="mb-0 text-2xl font-semibold">v-checkbox .dark</h2>
-    <ng-container *ngTemplateOutlet="checkboxShowcase" />
+<section class="demo-section">
+  <h2>Switch States</h2>
+  <div class="flex flex-col gap-4">
+    <v-checkbox [mode]="'switch'"
+                [checkIconSize]="5"
+                [value]="switchOn()"
+                (valueChange)="switchOn.set($event)">
+      Enabled
+    </v-checkbox>
+
+    <v-checkbox [mode]="'switch'"
+                [value]="switchOff()"
+                (valueChange)="switchOff.set($event)">
+      Disabled
+    </v-checkbox>
+
+    <v-checkbox [mode]="'switch'"
+                [isDisabled]="true"
+                [value]="true">
+      Disabled on
+    </v-checkbox>
+
+    <v-checkbox [mode]="'switch'"
+                [isDisabled]="true"
+                [value]="false">
+      Disabled off
+    </v-checkbox>
   </div>
-</div>
+</section>
 
-<ng-template #checkboxShowcase>
-  <section class="my-0">
-    <h3 class="my-0 text-xl font-semibold">Checkbox States</h3>
-    <div class="flex flex-col gap-4">
-      <v-checkbox [value]="basicChecked$$()"
-                  (valueChange)="basicChecked$$.set($event)">
-        Checked
-      </v-checkbox>
+<section class="demo-section">
+  <h2>Custom Sizes</h2>
+  <div class="flex flex-col gap-4">
+    <v-checkbox [borderRadius]="0"
+                [size]="4"
+                [checkIconSize]="6"
+                [value]="basicChecked()"
+                (valueChange)="basicChecked.set($event)">
+      Small square checkbox with large icon
+    </v-checkbox>
 
-      <v-checkbox [value]="basicUnchecked$$()"
-                  (valueChange)="basicUnchecked$$.set($event)">
-        Unchecked
-      </v-checkbox>
+    <v-checkbox [borderRadius]="4"
+                [size]="8"
+                [checkIconSize]="3"
+                [value]="basicUnchecked()"
+                (valueChange)="basicUnchecked.set($event)">
+      Large round checkbox with small icon
+    </v-checkbox>
 
-      <v-checkbox [isDisabled]="true"
-                  [value]="true">
-        Disabled checked
-      </v-checkbox>
+    <v-checkbox [mode]="'switch'"
+                [switchWidth]="24"
+                [switchHeight]="8"
+                [thumbSize]="6"
+                [value]="switchOn()"
+                (valueChange)="switchOn.set($event)">
+      Wide boiii
+    </v-checkbox>
+  </div>
+</section>
 
-      <v-checkbox [isDisabled]="true"
-                  [value]="false">
-        Disabled unchecked
-      </v-checkbox>
-    </div>
-  </section>
+<section class="demo-section">
+  <h2>Label Position</h2>
+  <div class="flex flex-col gap-4">
+    <v-checkbox [labelPosition]="'right'"
+                [value]="basicChecked()"
+                (valueChange)="basicChecked.set($event)">
+      Label on the right
+    </v-checkbox>
 
-  <section>
-    <h3 class="text-xl font-semibold">Switch States</h3>
-    <div class="flex flex-col gap-4">
-      <v-checkbox [mode]="'switch'"
-                  [checkIconSize]="5"
-                  [value]="switchOn$$()"
-                  (valueChange)="switchOn$$.set($event)">
-        Enabled
-      </v-checkbox>
-
-      <v-checkbox [mode]="'switch'"
-                  [value]="switchOff$$()"
-                  (valueChange)="switchOff$$.set($event)">
-        Disabled
-      </v-checkbox>
-
-      <v-checkbox [mode]="'switch'"
-                  [isDisabled]="true"
-                  [value]="true">
-        Disabled on
-      </v-checkbox>
-
-      <v-checkbox [mode]="'switch'"
-                  [isDisabled]="true"
-                  [value]="false">
-        Disabled off
-      </v-checkbox>
-    </div>
-  </section>
-
-  <section>
-    <h3 class="text-xl font-semibold">Custom Sizes</h3>
-    <div class="flex flex-col gap-4">
-      <v-checkbox [borderRadius]="0"
-                  [size]="4"
-                  [checkIconSize]="6"
-                  [value]="basicChecked$$()"
-                  (valueChange)="basicChecked$$.set($event)">
-        Small square checkbox with large icon
-      </v-checkbox>
-
-      <v-checkbox [borderRadius]="4"
-                  [size]="8"
-                  [checkIconSize]="3"
-                  [value]="basicUnchecked$$()"
-                  (valueChange)="basicUnchecked$$.set($event)">
-        Large round checkbox with small icon
-      </v-checkbox>
-
-      <v-checkbox [mode]="'switch'"
-                  [switchWidth]="24"
-                  [switchHeight]="8"
-                  [thumbSize]="6"
-                  [value]="switchOn$$()"
-                  (valueChange)="switchOn$$.set($event)">
-        Wide boiii
-      </v-checkbox>
-    </div>
-  </section>
-
-  <section>
-    <h3 class="text-xl font-semibold">Label Position</h3>
-    <div class="flex flex-col gap-4">
-      <v-checkbox [labelPosition]="'right'"
-                  [value]="basicChecked$$()"
-                  (valueChange)="basicChecked$$.set($event)">
-        Label on the right
-      </v-checkbox>
-
-      <v-checkbox [labelPosition]="'left'"
-                  [value]="basicUnchecked$$()"
-                  (valueChange)="basicUnchecked$$.set($event)">
-        Label on the left
-      </v-checkbox>
-    </div>
-  </section>
-</ng-template>
+    <v-checkbox [labelPosition]="'left'"
+                [value]="basicUnchecked()"
+                (valueChange)="basicUnchecked.set($event)">
+      Label on the left
+    </v-checkbox>
+  </div>
+</section>

@@ -1,46 +1,33 @@
-import { NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { VButton } from '@ui-kit/components/v-button/v-button';
-import { VCard } from '@ui-kit/components/v-card/v-card';
-import { ddExpandDirection, DropdownItem, VDropdown } from '@ui-kit/components/v-dropdown/v-dropdown';
-import { VModal } from '@ui-kit/components/v-modal/v-modal';
+import { Component, computed, signal } from '@angular/core';
+import { VDropdown, DropdownItem } from '@ui-kit/components/v-dropdown/v-dropdown';
+import { VChipSelect } from '@ui-kit/components/v-chip-select/v-chip-select';
+import { VChip } from '@ui-kit/components/v-chip/v-chip';
+import { VCheckbox } from '@ui-kit/components/v-checkbox/v-checkbox';
+import { IconName } from '@ui-kit/components/v-icon/v-icon';
 
 @Component({
   selector: 'v-dropdown-page',
   templateUrl: './v-dropdown.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgTemplateOutlet, VDropdown, VButton, VCard, VModal],
+  imports: [VDropdown, VChipSelect, VChip, VCheckbox],
 })
 export class VDropdownPage {
-  protected readonly ddExpandDirection = ddExpandDirection;
-  protected selectedFoodItem = '';
-  protected isModalOpen = false;
-
-  protected readonly foodItems = [
-    { label: 'Pizza', value: 'pizza' },
-    { label: 'Burger', value: 'burger' },
-    { label: 'Sushi', value: 'sushi' },
-    { label: 'Pasta', value: 'pasta' },
-    { label: 'Salad', value: 'salad' },
-    { label: 'Dessert', value: 'dessert' },
-    { label: 'Beverage', value: 'beverage' },
+  protected readonly documents: DropdownItem[] = [
+    { value: 'report', label: 'Reports', rightLabel: 'PDF', iconName: IconName.Article },
+    { value: 'photo', label: 'Photos', rightLabel: 'PNG', iconName: IconName.PhotoCamera },
+    { value: 'archive', label: 'Archives', rightLabel: 'ZIP', iconName: IconName.Archive },
+    { value: 'spreadsheet', label: 'Spreadsheets', rightLabel: 'CSV', iconName: IconName.BarChart },
   ];
+  protected readonly sortOptions = [
+    { value: 'recent', label: 'Recently updated' },
+    { value: 'name', label: 'Name' },
+  ];
+  protected readonly query = signal<string | null>('');
+  protected readonly sort = signal<string | null>('recent');
+  protected readonly selected = computed(() => this.documents.find((item) => item.value === this.query()));
+  protected readonly fileType = signal<string | null>(null);
+  protected readonly wrap = signal(false);
 
-  protected openModal(): void {
-    this.isModalOpen = true;
-  }
-
-  protected closeModal(): void {
-    this.isModalOpen = false;
-  }
-
-  protected onFoodItemChange(item: DropdownItem | null): void {
-    if (item) {
-      this.selectedFoodItem = item.label;
-      console.log('Selected food item:', item);
-    } else {
-      this.selectedFoodItem = '';
-      console.log('No item selected');
-    }
+  protected clearDocument(): void {
+    this.query.set('');
   }
 }

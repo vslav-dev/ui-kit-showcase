@@ -1,4 +1,28 @@
 nav {
-  background: var(--tw-bg-color-90);
-  border-right: 1px solid var(--tw-bg-color-70);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+a {
+  color: var(--v-color-text);
+  padding: 0.45rem 0.65rem;
+  border-radius: 0.4rem;
+  text-decoration: none;
+}
+
+a:hover,
+a.active {
+  background: var(--v-color-surface-accent);
+}
+
+a.active {
+  box-shadow: inset 3px 0 var(--v-color-primary);
+  font-weight: 650;
+}
+
+@media (min-width: 48rem) {
+  nav {
+    flex-direction: column;
+  }
 }

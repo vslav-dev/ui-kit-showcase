@@ -1,19 +1,14 @@
-import { NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { VButton } from '@ui-kit/components/v-button/v-button';
-import { VAccordion } from '@ui-kit/components/v-expand/v-accordion';
+import { Component, signal } from '@angular/core';
 import { VExpand } from '@ui-kit/components/v-expand/v-expand';
+import { VAccordion } from '@ui-kit/components/v-expand/v-accordion';
+import { VCheckbox } from '@ui-kit/components/v-checkbox/v-checkbox';
 
 @Component({
   selector: 'v-expand-page',
   templateUrl: './v-expand.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgTemplateOutlet, VExpand, VButton, VAccordion],
+  imports: [VExpand, VAccordion, VCheckbox],
 })
 export class VExpandPage {
-  protected isHiddenPanelExpanded = false;
-
-  protected toggleHiddenPanel(): void {
-    this.isHiddenPanelExpanded = !this.isHiddenPanelExpanded;
-  }
+  protected readonly expanded = signal(true);
+  protected readonly multiple = signal(false);
 }

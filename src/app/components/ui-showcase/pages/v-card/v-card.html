@@ -1,98 +1,102 @@
-<div class="flex flex-row *:p-4 *:w-96">
-  <div v-style="flat-style"
-       v-theme="flat-blue"
-       class="flex flex-col gap-6">
-    <h2 class="mb-0 text-2xl font-semibold">v-card :not(.dark)</h2>
-    <ng-container *ngTemplateOutlet="cardShowcase" />
-  </div>
+<h1>Cards</h1>
 
-  <div v-style="flat-style"
-       v-theme="flat-blue"
-       class="dark flex flex-col gap-6">
-    <h2 class="mb-0 text-2xl font-semibold">v-card .dark</h2>
-    <ng-container *ngTemplateOutlet="cardShowcase" />
-  </div>
-</div>
-
-<ng-template #cardShowcase>
-  <section class="my-0">
-    <h3 class="my-0 text-xl font-semibold">Default Card</h3>
-    <v-card class="flex flex-col gap-3">
-      <div>Default card with borderRadius=2, padding=2</div>
-      <p>This is the standard card appearance with default settings.</p>
-    </v-card>
-  </section>
-
-  <section>
-    <h3 class="text-xl font-semibold">Compact Card</h3>
-    <v-card [borderRadius]="1"
-            [padding]="1">
-      Compact card with smaller border radius and padding
-    </v-card>
-  </section>
-
-  <section>
-    <h3 class="text-xl font-semibold">Card Without Border Radius</h3>
-    <v-card [borderRadius]="0"
-            class="flex flex-col gap-2">
-      <div>Card with no border radius (sharp corners)</div>
-      <p>Useful for stacking cards or creating grid layouts.</p>
-    </v-card>
-  </section>
-
-  <section>
-    <h3 class="text-xl font-semibold">Card with Content</h3>
-    <v-card class="flex flex-col gap-3">
-      <h4 class="text-xl font-semibold">Card Title</h4>
-      <p>Cards can contain any content including text, buttons, forms, and other components.</p>
-      <div class="flex gap-2">
-        <v-button class="v-primary"
-                  [paddingX]="4">
-          Primary Action
+<section class="demo-section">
+  <h2>Project folders</h2>
+  <div class="demo-grid">
+    @for (folder of folders; track folder.name) {
+      <v-card class="demo-section" [padding]="4" [borderRadius]="folder.radius"
+              [isSelected]="selected() === folder.name" [minHeight]="'8rem'"
+              style="background-blend-mode: multiply; background-size: auto, 5rem; background-position: right 1rem center"
+              [backgroundImageUrl]="folder.image" [backgroundImageOpacity]="0.92">
+        <div class="demo-actions">
+          <v-icon [name]="folder.icon" />
+          <strong>{{ folder.name }}</strong>
+        </div>
+        <v-button class="v-flat" (clickOutput)="selected.set(folder.name)">
+          {{ selected() === folder.name ? 'Selected' : 'Select folder' }}
         </v-button>
-        <v-button class="v-flat"
-                  [paddingX]="4">
-          Secondary
-        </v-button>
-      </div>
+      </v-card>
+    }
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2>Default Card</h2>
+  <v-card class="flex flex-col gap-3">
+    <div>Default card</div>
+    <p>Project notes and recent activity.</p>
+  </v-card>
+</section>
+
+<section class="demo-section">
+  <h2>Compact Card</h2>
+  <v-card [borderRadius]="1"
+          [padding]="1">
+    Compact card with smaller border radius and padding
+  </v-card>
+</section>
+
+<section class="demo-section">
+  <h2>Card Without Border Radius</h2>
+  <v-card [borderRadius]="0"
+          class="flex flex-col gap-2">
+    <div>Card with no border radius (sharp corners)</div>
+    <p>Useful for stacking cards or creating grid layouts.</p>
+  </v-card>
+</section>
+
+<section class="demo-section">
+  <h2>Card with Content</h2>
+  <v-card class="flex flex-col gap-3">
+    <h4 class="text-xl font-semibold">Card Title</h4>
+    <p>Cards can contain any content including text, buttons, forms, and other components.</p>
+    <div class="flex gap-2">
+      <v-button class="v-primary"
+                [paddingX]="4">
+        Primary Action
+      </v-button>
+      <v-button class="v-flat"
+                [paddingX]="4">
+        Secondary
+      </v-button>
+    </div>
+  </v-card>
+</section>
+
+<section class="demo-section">
+  <h2>Custom Padding</h2>
+  <div class="flex flex-col gap-4">
+    <v-card [padding]="0">
+      <div class="p-4">Card with padding: 0 (manual padding applied)</div>
     </v-card>
-  </section>
 
-  <section>
-    <h3 class="text-xl font-semibold">Custom Padding</h3>
-    <div class="flex flex-col gap-4">
-      <v-card [padding]="0">
-        <div class="p-4">Card with padding: 0 (manual padding applied)</div>
-      </v-card>
+    <v-card [padding]="4">
+      <div>Card with padding: 4 (extra padding)</div>
+    </v-card>
+  </div>
+</section>
 
-      <v-card [padding]="4">
-        <div>Card with padding: 4 (extra padding)</div>
-      </v-card>
-    </div>
-  </section>
+<section class="demo-section">
+  <h2>Card with Various Border Radius</h2>
+  <div class="flex flex-col gap-4">
+    <v-card [borderRadius]="0">
+      borderRadius: 0
+    </v-card>
 
-  <section>
-    <h3 class="text-xl font-semibold">Card with Various Border Radius</h3>
-    <div class="flex flex-col gap-4">
-      <v-card [borderRadius]="0">
-        borderRadius: 0
-      </v-card>
+    <v-card [borderRadius]="1">
+      borderRadius: 1
+    </v-card>
 
-      <v-card [borderRadius]="1">
-        borderRadius: 1
-      </v-card>
+    <v-card [borderRadius]="2">
+      borderRadius: 2 (default)
+    </v-card>
 
-      <v-card [borderRadius]="2">
-        borderRadius: 2 (default)
-      </v-card>
+    <v-card [borderRadius]="3">
+      borderRadius: 3
+    </v-card>
 
-      <v-card [borderRadius]="3">
-        borderRadius: 3
-      </v-card>
-
-      <v-card [borderRadius]="5">
-        borderRadius: 5
-      </v-card>
-    </div>
-  </section>
-</ng-template>
+    <v-card [borderRadius]="5">
+      borderRadius: 5
+    </v-card>
+  </div>
+</section>

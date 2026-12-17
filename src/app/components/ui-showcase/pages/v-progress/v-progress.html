@@ -1,153 +1,127 @@
-<div class="flex flex-row *:p-4 *:w-96">
-  <div v-style="flat-style"
-       v-theme="flat-blue"
-       class="flex flex-col gap-6">
-    <h2 class="mb-0 text-2xl font-semibold">v-progress :not(.dark)</h2>
-    <ng-container *ngTemplateOutlet="progressShowcase" />
+<h1>Progress & rolling numbers</h1>
+
+<section class="demo-section">
+  <h2>Transfer progress</h2>
+  <v-slider aria-label="Transfer progress" [valueList]="steps" [(value)]="progress" />
+  <v-progress [value]="progress()" [isShowValues]="true" valueSuffix="%" [height]="4">
+    <span v-label>Transfer</span>
+  </v-progress>
+  <div class="demo-actions" aria-label="Circular and pie progress indicators">
+    <ui-progress-icon circleStyle [progressNum]="progress()" color="var(--v-color-primary)" />
+    <ui-progress-icon pieStyle [progressNum]="progress()" [strokeWidthPie]="1"
+                      color="var(--v-color-accent)" />
+    @for (animation of [mode()]; track animation) {
+      <v-rolling-number [textInput]="progress() + '%'" [modeInput]="animation" />
+    }
   </div>
+  <v-toggle aria-label="Number animation" [items]="modes" [value]="[mode()]"
+            (valueChange)="selectMode($event)" [fitContent]="true" />
+</section>
 
-  <div v-style="flat-style"
-       v-theme="flat-blue"
-       class="dark flex flex-col gap-6">
-    <h2 class="mb-0 text-2xl font-semibold">v-progress .dark</h2>
-    <ng-container *ngTemplateOutlet="progressShowcase" />
+<section class="demo-section">
+  <h2>Basic Progress Bars</h2>
+  <div class="flex flex-col gap-4">
+    <v-progress />
+
+    <v-progress [value]="33" />
+
+    <v-progress [value]="66" />
+
+    <v-progress [value]="100" />
   </div>
-</div>
+</section>
 
-<ng-template #progressShowcase>
-  <section class="my-0">
-    <h3 class="my-0 text-xl font-semibold">Basic Progress Bars</h3>
-    <div class="flex flex-col gap-4">
-      <v-progress />
-
-      <v-progress [value]="33" />
-
-      <v-progress [value]="66" />
-
-      <v-progress [value]="100" />
+<section class="demo-section">
+  <h2>Custom Colors</h2>
+  <div class="flex flex-col gap-4">
+    <div class="flex flex-col gap-2">
+      <p class="text-sm">Green</p>
+      <v-progress [value]="50"
+                  [barColor]="'green'" />
     </div>
-  </section>
 
-  <section>
-    <h3 class="text-xl font-semibold">Progress Bar Colors</h3>
-    <div class="flex flex-col gap-4">
-      <div class="flex flex-col gap-2">
-        <p class="text-sm">Default (Primary)</p>
-        <v-progress [value]="50" />
-      </div>
-
-      <div class="flex flex-col gap-2">
-        <p class="text-sm">.v-primary</p>
-        <v-progress class="v-primary"
-                    [value]="50" />
-      </div>
-
-      <div class="flex flex-col gap-2">
-        <p class="text-sm">.v-accent</p>
-        <v-progress class="v-accent"
-                    [value]="50" />
-      </div>
-
-      <div class="flex flex-col gap-2">
-        <p class="text-sm">.v-danger</p>
-        <v-progress class="v-danger"
-                    [value]="50" />
-      </div>
+    <div class="flex flex-col gap-2">
+      <p class="text-sm">Red</p>
+      <v-progress [value]="75"
+                  [barColor]="'red'" />
     </div>
-  </section>
 
-  <section>
-    <h3 class="text-xl font-semibold">Custom Colors</h3>
-    <div class="flex flex-col gap-4">
-      <div class="flex flex-col gap-2">
-        <p class="text-sm">Green</p>
-        <v-progress [value]="50"
-                    [barColor]="'green'" />
-      </div>
-
-      <div class="flex flex-col gap-2">
-        <p class="text-sm">Red</p>
-        <v-progress [value]="75"
-                    [barColor]="'red'" />
-      </div>
-
-      <div class="flex flex-col gap-2">
-        <p class="text-sm">#EBACCA</p>
-        <v-progress [value]="33"
-                    [barColor]="'#EBACCA'" />
-      </div>
+    <div class="flex flex-col gap-2">
+      <p class="text-sm">#EBACCA</p>
+      <v-progress [value]="33"
+                  [barColor]="'#EBACCA'" />
     </div>
-  </section>
+  </div>
+</section>
 
-  <section>
-    <h3 class="text-xl font-semibold">With Values Display</h3>
-    <div class="flex flex-col gap-4">
-      <v-progress [barGap]="1"
-                  [value]="50"
-                  [isShowValues]="true" />
+<section class="demo-section">
+  <h2>With Values Display</h2>
+  <div class="flex flex-col gap-4">
+    <v-progress [barGap]="1"
+                [value]="50"
+                [isShowValues]="true" />
 
-      <v-progress [barGap]="1"
-                  [value]="75"
-                  [isShowValues]="true" />
+    <v-progress [barGap]="1"
+                [value]="75"
+                [isShowValues]="true" />
 
+    <v-progress [barGap]="1"
+                [value]="100"
+                [isShowValues]="true" />
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2>Custom Min/Max Ranges</h2>
+  <div class="flex flex-col gap-4">
+    <div class="flex flex-col gap-2">
+      <p class="text-sm">Range 10-150, value 130</p>
       <v-progress [barGap]="1"
-                  [value]="100"
+                  [min]="10"
+                  [max]="150"
+                  [value]="130"
                   [isShowValues]="true" />
     </div>
-  </section>
 
-  <section>
-    <h3 class="text-xl font-semibold">Custom Min/Max Ranges</h3>
-    <div class="flex flex-col gap-4">
-      <div class="flex flex-col gap-2">
-        <p class="text-sm">Range 10-150, value 130</p>
-        <v-progress [barGap]="1"
-                    [min]="10"
-                    [max]="150"
-                    [value]="130"
-                    [isShowValues]="true" />
-      </div>
-
-      <div class="flex flex-col gap-2">
-        <p class="text-sm">Range 10-150, value 140</p>
-        <v-progress [barGap]="1"
-                    [min]="10"
-                    [max]="150"
-                    [value]="140"
-                    [isShowValues]="true" />
-      </div>
-
-      <div class="flex flex-col gap-2">
-        <p class="text-sm">Range 10-150, value 149</p>
-        <v-progress [barGap]="1"
-                    [min]="10"
-                    [max]="150"
-                    [value]="149"
-                    [isShowValues]="true" />
-      </div>
+    <div class="flex flex-col gap-2">
+      <p class="text-sm">Range 10-150, value 140</p>
+      <v-progress [barGap]="1"
+                  [min]="10"
+                  [max]="150"
+                  [value]="140"
+                  [isShowValues]="true" />
     </div>
-  </section>
 
-  <section>
-    <h3 class="text-xl font-semibold">Edge Cases</h3>
-    <div class="flex flex-col gap-4">
-      <div class="flex flex-col gap-2">
-        <p class="text-sm">Negative value (-25)</p>
-        <v-progress [barGap]="1"
-                    [min]="0"
-                    [max]="100"
-                    [value]="-25"
-                    [isShowValues]="true" />
-      </div>
-
-      <div class="flex flex-col gap-2">
-        <p class="text-sm">Value exceeds max (200 of 50-150)</p>
-        <v-progress [barGap]="1"
-                    [min]="50"
-                    [max]="150"
-                    [value]="200"
-                    [isShowValues]="true" />
-      </div>
+    <div class="flex flex-col gap-2">
+      <p class="text-sm">Range 10-150, value 149</p>
+      <v-progress [barGap]="1"
+                  [min]="10"
+                  [max]="150"
+                  [value]="149"
+                  [isShowValues]="true" />
     </div>
-  </section>
-</ng-template>
+  </div>
+</section>
+
+<section class="demo-section">
+  <h2>Edge Cases</h2>
+  <div class="flex flex-col gap-4">
+    <div class="flex flex-col gap-2">
+      <p class="text-sm">Negative value (-25)</p>
+      <v-progress [barGap]="1"
+                  [min]="0"
+                  [max]="100"
+                  [value]="-25"
+                  [isShowValues]="true" />
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <p class="text-sm">Value exceeds max (200 of 50-150)</p>
+      <v-progress [barGap]="1"
+                  [min]="50"
+                  [max]="150"
+                  [value]="200"
+                  [isShowValues]="true" />
+    </div>
+  </div>
+</section>

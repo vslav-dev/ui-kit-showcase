@@ -1,7 +1,12 @@
-<div class="flex">
-  <navigation />
+<div class="showcase" v-style="flat-style" v-theme="flat-blue">
+  <aside class="showcase-sidebar">
+    <header>
+      <strong>UIKit Showcase</strong>
+    </header>
+    <navigation />
+  </aside>
 
-  <main class="flex flex-col flex-1 w-0 min-w-0">
+  <main class="showcase-content">
     <router-outlet />
   </main>
 </div>

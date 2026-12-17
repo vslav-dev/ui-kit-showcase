@@ -1,104 +1,45 @@
-<div class="flex flex-row *:p-4 *:w-96">
-  <div v-style="flat-style"
-       v-theme="flat-blue"
-       class="flex flex-col gap-6">
-    <h2 class="mb-0 text-2xl font-semibold">v-dropdown :not(.dark)</h2>
-    <ng-container *ngTemplateOutlet="dropdownShowcase" />
+<h1>Dropdowns & chips</h1>
+
+<section class="demo-section">
+  <h2>Filter documents</h2>
+  <div class="demo-grid">
+    <v-dropdown label="Document type" labelRight="Required match" placeholder="Type to search"
+                [items]="documents" [isRequired]="true" [(value)]="query" />
+    <v-dropdown mode="select" label="Sort by" [items]="sortOptions" expandDirection="right"
+                minDropdownWidth="12rem" [(value)]="sort" />
   </div>
-
-  <div v-style="flat-style"
-       v-theme="flat-blue"
-       class="dark flex flex-col gap-6">
-    <h2 class="mb-0 text-2xl font-semibold">v-dropdown .dark</h2>
-    <ng-container *ngTemplateOutlet="dropdownShowcase" />
-  </div>
-</div>
-
-<ng-template #dropdownShowcase>
-  <section class="my-0">
-    <h3 class="my-0 text-xl font-semibold">Basic Dropdown</h3>
-    <v-dropdown label="Select Food Item"
-                placeholder="Search food items"
-                class="w-full max-w-md"
-                [items]="foodItems"
-                (onSelectionChanged)="onFoodItemChange($event)" />
-  </section>
-
-  <section>
-    <h3 class="text-xl font-semibold">Dropdown with Custom Width</h3>
-    <v-dropdown label="Select Food Item"
-                placeholder="Search food items"
-                class="w-full max-w-md"
-                [minDropdownWidth]="'300px'"
-                [items]="foodItems"
-                (onSelectionChanged)="onFoodItemChange($event)" />
-  </section>
-
-  <section>
-    <h3 class="text-xl font-semibold">Dropdown with Expand Direction</h3>
-    <div class="flex flex-wrap gap-4">
-      <v-dropdown label="Expand Left"
-                  placeholder="Search"
-                  class="w-64"
-                  [items]="foodItems"
-                  [minDropdownWidth]="'300px'"
-                  [expandDirection]="ddExpandDirection.Left"
-                  (onSelectionChanged)="onFoodItemChange($event)" />
-
-      <v-dropdown label="Expand Right"
-                  placeholder="Search"
-                  class="w-64"
-                  [items]="foodItems"
-                  [expandDirection]="ddExpandDirection.Right"
-                  (onSelectionChanged)="onFoodItemChange($event)" />
+  @if (selected(); as item) {
+    <div class="demo-actions">
+      <v-chip (removeOutput)="clearDocument()">{{ item.label }}</v-chip>
     </div>
-  </section>
-
-  @if (selectedFoodItem) {
-    <section>
-      <h3 class="text-xl font-semibold">Selected Item</h3>
-      <v-card>
-        <p><strong>Selected:</strong> {{ selectedFoodItem }}</p>
-      </v-card>
-    </section>
   }
+</section>
 
-  <section>
-    <h3 class="text-xl font-semibold">Dropdown in Modal</h3>
-    <v-button class="v-raised"
-              [paddingX]="4"
-              (click)="openModal()">
-      Open Modal with Dropdown
-    </v-button>
+<section class="demo-section">
+  <h2>Choose without a text field</h2>
+  <v-chip-select label="File type" labelRight="One option" placeholder="No file types"
+                 [items]="documents" [isWrapping]="wrap()" [(value)]="fileType" />
+  <v-checkbox [(value)]="wrap">Wrap options onto new rows</v-checkbox>
+  <output>Value: {{ fileType() ?? 'None' }}</output>
+</section>
 
-    @if (isModalOpen) {
-      <v-modal [isOpen]="isModalOpen"
-               [width]="'500px'"
-               [borderRadius]="3"
-               (onClose)="closeModal()">
+<section class="demo-section">
+  <h2>Placement and field states</h2>
+  <div class="demo-grid">
+    <v-dropdown label="Align left edge" mode="select" expandDirection="right"
+                [items]="documents" value="report" minDropdownWidth="11rem" />
+    <v-dropdown label="Align right edge" mode="select" expandDirection="left"
+                [items]="documents" value="archive" minDropdownWidth="11rem" />
+    <v-dropdown label="Locked sort order" mode="select" [isDisabled]="true" [items]="sortOptions" value="name" />
+    <v-dropdown label="Empty collection" placeholder="Type to search" />
+  </div>
+</section>
 
-        <div v-header>
-          <h3 class="m-0">Select from Dropdown</h3>
-        </div>
-
-        <v-dropdown label="Select Food Item"
-                    placeholder="Search food items"
-                    class="w-full"
-                    [items]="foodItems"
-                    [minDropdownWidth]="'300px'"
-                    [expandDirection]="ddExpandDirection.Left"
-                    (onSelectionChanged)="onFoodItemChange($event)" />
-
-        <div v-footer
-             class="flex justify-end">
-          <v-button class="v-danger"
-                    [paddingX]="4"
-                    (onClick)="closeModal()">
-            Close
-          </v-button>
-        </div>
-
-      </v-modal>
-    }
-  </section>
-</ng-template>
+<section class="demo-section">
+  <h2>Static and disabled chips</h2>
+  <div class="demo-actions">
+    <v-chip [isRemovable]="false">Shared</v-chip>
+    <v-chip [isDisabled]="true">Locked filter</v-chip>
+  </div>
+  <v-chip-select label="Fixed file type" [items]="documents" value="archive" [isDisabled]="true" />
+</section>

@@ -1,15 +1,197 @@
 @import 'tailwindcss';
 
-:root {
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html,
 body {
   margin: 0;
-  padding: 0;
-  height: 100%;
+}
+
+.showcase {
+  --showcase-tonal-base: white;
+  min-height: 100dvh;
+}
+
+.theme-preview.dark {
+  --showcase-tonal-base: black;
+  color-scheme: dark;
+}
+
+.showcase-sidebar {
+  padding: 1rem;
+  border-bottom: 1px solid var(--v-color-border-subtle);
+}
+
+.showcase-sidebar header,
+.demo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.showcase-sidebar header {
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.showcase-content {
+  min-width: 0;
+  width: 100%;
+}
+
+.theme-comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-height: 100dvh;
+}
+
+.theme-preview {
+  min-width: 0;
+  padding: clamp(0.5rem, 2vw, 1.5rem);
+  overflow-wrap: anywhere;
+}
+
+.theme-preview input {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.theme-label {
+  color: var(--v-color-text-muted);
+  font-size: 0.875rem;
+}
+
+.showcase-content h1 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.65rem, 4vw, 2.5rem);
+  font-weight: 700;
+}
+
+.showcase-content h2 {
+  font-size: 1.15rem;
+  font-weight: 650;
+}
+
+.showcase-content h1 ~ section + section,
+.showcase-content h1 ~ .demo-actions + section,
+.icon-grid {
+  margin-top: 1.75rem;
+}
+
+.demo-section {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.demo-grid,
+.icon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0.75rem;
+}
+
+.icon-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 1fr));
+}
+
+.icon-grid button,
+.tone-sample,
+.filtered-preview li {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.75rem;
+  background: var(--v-color-surface);
+  border: 1px solid var(--v-color-border-subtle);
+  border-radius: 0.6rem;
+}
+
+.filtered-preview {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.filtered-preview.is-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+}
+
+.icon-grid button {
+  cursor: pointer;
+  justify-items: center;
+  overflow-wrap: anywhere;
+  font-size: 0.8rem;
+}
+
+.icon-grid button:hover {
+  background: var(--v-color-surface-accent);
+}
+
+.demo-actions label {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.demo-actions input:not([type='range']),
+.demo-actions select {
+  border: 1px solid var(--v-color-border-subtle);
+  border-radius: 0.35rem;
+  background: var(--v-color-surface);
+  padding: 0.25rem 0.4rem;
+}
+
+.demo-muted,
+.showcase-content output {
+  color: var(--v-color-text-muted);
+}
+
+.demo-swatch,
+.tone-swatch {
+  display: inline-block;
+  border: 1px solid var(--v-color-border-subtle);
+  border-radius: 0.3rem;
+}
+
+.demo-swatch {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.tone-swatch {
+  height: 2.5rem;
+}
+
+@media (min-width: 48rem) {
+  .showcase {
+    display: grid;
+    grid-template-columns: 12rem minmax(0, 1fr);
+  }
+
+  .showcase-sidebar {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    max-height: 100dvh;
+    overflow-y: auto;
+    border-bottom: 0;
+    border-right: 1px solid var(--v-color-border-subtle);
+  }
+}
+
+.variant-row,
+.tone-layer {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.65rem;
+  border: 1px solid var(--v-color-border-subtle);
+  border-radius: 0.5rem;
+}
+
+.variant-row {
+  background: var(--v-color-surface);
+}
+
+.variant-row h3 {
+  font-size: 0.9rem;
+  font-weight: 650;
 }

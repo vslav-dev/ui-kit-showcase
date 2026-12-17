@@ -1,25 +1,31 @@
-import { NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { IconName, VIcon } from '@ui-kit/components/v-icon/v-icon';
+import { Component, computed, signal } from '@angular/core';
+import { VIcon, IconName } from '@ui-kit/components/v-icon/v-icon';
 
 @Component({
   selector: 'v-icon-page',
   templateUrl: './v-icon.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [VIcon, NgTemplateOutlet],
+  imports: [VIcon],
 })
 export class VIconPage {
-  protected readonly Icon = IconName;
-  protected readonly iconNames = Object.values(IconName);
+  protected readonly search = signal('');
+  protected readonly size = signal(6);
+  protected readonly color = signal('#5664b7');
+  protected readonly status = signal('');
+  protected readonly icons = computed(() => {
+    const query = this.search().trim().toLowerCase();
+    return Object.entries(IconName)
+      .map(([name, value]) => ({ name, value }))
+      .filter(({ name, value }) => name.toLowerCase().includes(query) || value.includes(query));
+  });
 
-  protected getIconKey(iconName: IconName): string {
-    return Object.keys(IconName).find((key) => IconName[key as keyof typeof IconName] === iconName) || iconName;
-  }
-
-  protected async copyIconName(iconName: IconName): Promise<void> {
+  protected async copy(name: string): Promise<void> {
     try {
-      const iconKey = this.getIconKey(iconName);
-      await navigator.clipboard.writeText(iconKey);
-    } catch {}
+      await navigator.clipboard.writeText(name);
+      this.status.set(`Copied ${name}`);
+    } catch {
+      this.status.set(`Could not copy ${name}`);
+    }
   }
+
+  protected readonly Icon = IconName;
 }

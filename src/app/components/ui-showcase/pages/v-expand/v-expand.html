@@ -1,116 +1,59 @@
-<div class="flex flex-row *:p-4 *:w-lg">
-  <div v-style="flat-style"
-       v-theme="flat-blue"
-       class="flex flex-col gap-6">
-    <h2 class="mb-0 text-2xl font-semibold">v-expand :not(.dark)</h2>
-    <ng-container *ngTemplateOutlet="expandShowcase" />
-  </div>
+<h1>Expand & accordion</h1>
 
-  <div v-style="flat-style"
-       v-theme="flat-blue"
-       class="dark flex flex-col gap-6">
-    <h2 class="mb-0 text-2xl font-semibold">v-expand .dark</h2>
-    <ng-container *ngTemplateOutlet="expandShowcase" />
-  </div>
-</div>
+<section class="demo-section">
+  <h2>Controlled panel</h2>
+  <v-checkbox [(value)]="expanded">Show keyboard shortcuts</v-checkbox>
+  <v-expand [isExpanded]="expanded()" [isChevronVisible]="true"
+            (openedOutput)="expanded.set($event.detail)">
+    <strong v-header>Keyboard shortcuts</strong>
+    <p v-body>Tab moves focus. Escape closes the active dialog.</p>
+  </v-expand>
+</section>
 
-<ng-template #expandShowcase>
-  <div class="flex flex-col gap-6">
-    <section>
-      <h3 class="text-xl font-semibold">Basic Expand</h3>
-      <v-expand>
-        <div v-header
-             class="p-2">
-          Click to Expand/Collapse
-        </div>
-        <div v-body
-             class="p-2">
-          <p>This is expandable content that can be toggled.</p>
-        </div>
-      </v-expand>
-    </section>
+<section class="demo-section">
+  <h2>Accordion</h2>
+  <v-checkbox [(value)]="multiple">Allow multiple open panels</v-checkbox>
+  <v-accordion [multiple]="multiple()">
+    <v-expand [isChevronVisible]="true" [padding]="3">
+      <strong v-header>Shipping</strong>
+      <p v-body>Orders ship within two business days.</p>
+    </v-expand>
+    <v-expand [isChevronVisible]="true" [padding]="3" [isWithoutAnimation]="true">
+      <strong v-header>Returns</strong>
+      <p v-body>Returns are accepted within 30 days. This panel changes without animation.</p>
+    </v-expand>
+  </v-accordion>
+</section>
 
-    <section class="flex flex-col gap-4">
-      <h3 class="text-xl font-semibold">Controlled Expand</h3>
+<section class="demo-section">
+  <h2>Basic Expand</h2>
+    <v-expand>
+      <div v-header
+           class="p-2">
+        Click to Expand/Collapse
+      </div>
+      <div v-body
+           class="p-2">
+        <p>This is expandable content that can be toggled.</p>
+      </div>
+    </v-expand>
+</section>
 
-      <v-button class="v-primary"
-                [paddingX]="4"
-                (click)="toggleHiddenPanel()">
-        @if (isHiddenPanelExpanded) {
-          Hide Panel
-        } @else {
-          Show Panel
-        }
-      </v-button>
-
-      <v-expand [isExpanded]="isHiddenPanelExpanded">
-        <div v-body
-             class="p-2">
-          <p>This panel is controlled by external button state.</p>
-        </div>
-      </v-expand>
-    </section>
-
-    <section class="flex flex-col gap-4">
-      <h3 class="text-xl font-semibold">Accordion Group</h3>
-      <p>Only one item in accordion group can be expanded at a time</p>
-
-      <v-accordion>
+<section class="demo-section">
+  <h2>Dynamic Accordion Items</h2>
+    <v-accordion>
+      @for (i of [0, 1, 2, 3]; track i) {
         <v-expand>
-          <h4 v-header
-              class="p-2">🍕 Pizza Menu</h4>
+          <div v-header
+               class="p-3">
+            Item {{ i + 1 }}
+          </div>
           <div v-body
-               class="p-2">
-            <p>Margherita - Classic tomato and mozzarella - $12</p>
-            <p>Pepperoni - Spicy pepperoni with cheese - $14</p>
-            <p>Veggie Supreme - Bell peppers, mushrooms, olives - $13</p>
+               class="p-3">
+            <p>Description for item {{ i + 1 }}.</p>
+            <p>This demonstrates how to create dynamic accordion items using Angular control flow.</p>
           </div>
         </v-expand>
-
-        <v-expand>
-          <h4 v-header
-              class="p-2">🥗 Daily Specials</h4>
-          <div v-body
-               class="p-2">
-            <h5>Today's Features:</h5>
-            <ul>
-              <li>Caesar Salad with grilled chicken - $11</li>
-              <li>Beef Stroganoff with rice - $16</li>
-              <li>Vegetarian Buddha Bowl - $13</li>
-            </ul>
-          </div>
-        </v-expand>
-
-        <v-expand>
-          <h4 v-header
-              class="p-2">🍰 Desserts</h4>
-          <div v-body
-               class="p-2">
-            <p>Tiramisu - $8</p>
-            <p>Cheesecake - $7</p>
-            <p>Ice Cream - $5</p>
-          </div>
-        </v-expand>
-      </v-accordion>
-    </section>
-
-    <section class="flex flex-col gap-4">
-      <h3 class="text-xl font-semibold">Dynamic Accordion Items</h3>
-      <v-accordion>
-        @for (i of [0, 1, 2, 3]; track i) {
-          <v-expand>
-            <div v-header
-                 class="p-3">
-              Item {{ i + 1 }}
-            </div>
-            <div v-body
-                 class="p-3">
-              <p>Description for item {{ i + 1 }}.</p>
-              <p>This demonstrates how to create dynamic accordion items using Angular control flow.</p>
-            </div>
-          </v-expand>
-        }
-      </v-accordion>
-    </section>
-  </div>
-</ng-template>
+      }
+    </v-accordion>
+</section>

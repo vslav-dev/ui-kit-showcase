@@ -1,147 +1,142 @@
-<div class="flex flex-row *:p-4 *:max-w-min">
-  <div v-style="flat-style"
-       v-theme="flat-blue"
-       class="flex flex-col gap-6">
-    <h2 class="mb-0 text-2xl font-semibold">v-button :not(.dark)</h2>
-    <ng-container *ngTemplateOutlet="buttonShowcase" />
+<h1>Buttons</h1>
+
+<section class="demo-section">
+  <h2>Joined actions</h2>
+  <v-button-group aria-label="Document actions">
+    <v-button class="v-primary" (clickOutput)="action.set('Saved')">
+      <v-icon v-prefix [name]="Icon.Check" [size]="4" />
+      Save
+    </v-button>
+    <v-button class="v-primary" [isLabelHidden]="true" ariaLabelInput="Archive"
+              [isDisabled]="locked()" (clickOutput)="action.set('Archived')">
+      <v-icon v-prefix [name]="Icon.Archive" [size]="4" />
+    </v-button>
+  </v-button-group>
+  <v-checkbox [(value)]="locked">Disable archive</v-checkbox>
+  <output aria-live="polite">{{ action() }}</output>
+</section>
+
+<section class="demo-section">
+  <h2>Surfaces and roles</h2>
+  <div class="demo-actions">
+    <v-button class="v-flat v-accent" (clickOutput)="action.set('Approved')">Approve</v-button>
+    <v-button class="v-raised v-danger" (clickOutput)="action.set('Discarded')">Discard</v-button>
+    <v-tooltip>
+      <v-button class="v-link" (clickOutput)="action.set('Previewed')">
+        Preview
+        <v-icon v-postfix [name]="Icon.OpenInNew" [size]="4" />
+      </v-button>
+      <span v-panel>Preview the current document</span>
+    </v-tooltip>
   </div>
+</section>
 
-  <div v-style="flat-style"
-       v-theme="flat-blue"
-       class="dark flex flex-col gap-6">
-    <h2 class="mb-0 text-2xl font-semibold">v-button .dark</h2>
-    <ng-container *ngTemplateOutlet="buttonShowcase" />
-  </div>
-</div>
-
-<ng-template #buttonShowcase>
-  <section class="my-0">
-    <h3 class="my-0 text-xl font-semibold">Style + Role</h3>
-    <div class="grid gap-3"
-         style="grid-template-columns: max-content repeat(5, max-content); align-items: center; justify-items: center;">
-      <div></div>
-      @for (role of buttonRoles; track role.label) {
-        <div class="text-slate-500 text-sm font-semibold">{{ role.label }}</div>
-      }
-
-      @for (style of buttonStyles; track style.class) {
-        <div class="text-slate-500 text-sm font-semibold">{{ style.label }}</div>
-        @for (role of buttonRoles; track role.label) {
-          <v-button [class]="style.class + ' ' + role.class">Button</v-button>
-        }
-      }
-    </div>
-  </section>
-
-  <section>
-    <h3 class="text-xl font-semibold">Disabled States</h3>
-    <div class="grid gap-3"
-         style="grid-template-columns: max-content repeat(5, max-content); align-items: center; justify-items: center;">
-      <div></div>
-      @for (role of buttonRoles; track role.label) {
-        <div class="text-slate-500 text-sm font-semibold">{{ role.label }}</div>
-      }
-
-      @for (style of buttonStyles; track style.class) {
-        <div class="text-slate-500 text-sm font-semibold">{{ style.label }}</div>
-        @for (role of buttonRoles; track role.label) {
-          <v-button [class]="style.class + ' ' + role.class"
-                    [isDisabled]="true">
-            Button
+<section class="demo-section" aria-label="Button surface and color gallery">
+  <h2>Surfaces × colors</h2>
+  @for (surface of surfaces; track surface.name) {
+    <div class="variant-row">
+      <h3>{{ surface.name }}</h3>
+      <div class="demo-actions">
+        @for (role of roles; track role.name) {
+          <v-button [surface]="surface.value" [class]="role.class" [isDisabled]="disabled()"
+                    (clickOutput)="action.set(surface.name + ' · ' + role.name)">
+            {{ role.name }}
           </v-button>
         }
-      }
+      </div>
     </div>
-  </section>
+  }
+  <v-checkbox [(value)]="disabled">Compare disabled states</v-checkbox>
+  <output aria-live="polite">{{ action() }}</output>
+</section>
 
-  <section>
-    <h3 class="text-xl font-semibold">Icon Buttons</h3>
-    <div class="flex flex-wrap gap-4">
-      <v-button class="v-primary"
-                [isLabelHidden]="true"
-                [padding]="2">
-        <v-icon v-prefix
-                [name]="Icon.Mic" />
-      </v-button>
+<section class="demo-section">
+  <h2>Icon Buttons</h2>
+  <div class="flex flex-wrap gap-4">
+    <v-button class="v-primary"
+              [isLabelHidden]="true"
+              [padding]="2" ariaLabelInput="Record">
+      <v-icon v-prefix
+              [name]="Icon.Mic" />
+    </v-button>
 
-      <v-button class="v-danger"
-                [isLabelHidden]="true"
-                [padding]="2">
-        <v-icon v-prefix
-                [name]="Icon.Close" />
-      </v-button>
+    <v-button class="v-danger"
+              [isLabelHidden]="true"
+              [padding]="2" ariaLabelInput="Close">
+      <v-icon v-prefix
+              [name]="Icon.Close" />
+    </v-button>
 
-      <v-button class="v-accent"
-                [isLabelHidden]="true"
-                [padding]="2">
-        <v-icon v-prefix
-                [name]="Icon.Add" />
-      </v-button>
+    <v-button class="v-accent"
+              [isLabelHidden]="true"
+              [padding]="2" ariaLabelInput="Add">
+      <v-icon v-prefix
+              [name]="Icon.Add" />
+    </v-button>
 
-      <v-button class="v-flat v-hover v-primary"
-                [isLabelHidden]="true"
-                [padding]="2">
-        <v-icon v-prefix
-                [name]="Icon.Settings" />
-      </v-button>
-    </div>
-  </section>
+    <v-button class="v-flat v-hover v-primary"
+              [isLabelHidden]="true"
+              [padding]="2" ariaLabelInput="Settings">
+      <v-icon v-prefix
+              [name]="Icon.Settings" />
+    </v-button>
+  </div>
+</section>
 
-  <section>
-    <h3 class="text-xl font-semibold">Buttons with Icons and Text</h3>
-    <div class="flex flex-wrap gap-4">
-      <v-button class="v-flat">
-        <v-icon v-prefix
-                [name]="Icon.Add" />
-        Add Item
-      </v-button>
+<section class="demo-section">
+  <h2>Buttons with Icons and Text</h2>
+  <div class="flex flex-wrap gap-4">
+    <v-button class="v-flat">
+      <v-icon v-prefix
+              [name]="Icon.Add" />
+      Add Item
+    </v-button>
 
-      <v-button class="v-primary">
-        Next
-        <v-icon v-postfix
-                [name]="Icon.KeyboardArrowRight" />
-      </v-button>
+    <v-button class="v-primary">
+      Next
+      <v-icon v-postfix
+              [name]="Icon.KeyboardArrowRight" />
+    </v-button>
 
-      <v-button class="v-raised v-accent">
-        <v-icon v-prefix
-                [name]="Icon.Edit" />
-        Edit
-        <v-icon v-postfix
-                [name]="Icon.Settings" />
-      </v-button>
+    <v-button class="v-raised v-accent">
+      <v-icon v-prefix
+              [name]="Icon.Edit" />
+      Edit
+      <v-icon v-postfix
+              [name]="Icon.Settings" />
+    </v-button>
 
-      <v-button class="v-link v-danger">
-        Delete
-        <v-icon v-postfix
-                [name]="Icon.Delete" />
-      </v-button>
-    </div>
-  </section>
+    <v-button class="v-link v-danger">
+      Delete
+      <v-icon v-postfix
+              [name]="Icon.Delete" />
+    </v-button>
+  </div>
+</section>
 
-  <section>
-    <h3 class="text-xl font-semibold">Custom Configuration</h3>
-    <div class="flex flex-wrap gap-4">
-      <v-button class="v-flat"
-                [bgOpacity]="0.5"
-                [padding]="0">
-        <v-icon [name]="Icon.Close"
-                [size]="8" />
-      </v-button>
+<section class="demo-section">
+  <h2>Custom Configuration</h2>
+  <div class="flex flex-wrap gap-4">
+    <v-button class="v-flat"
+              [bgOpacity]="0.5"
+              [padding]="0">
+      <v-icon [name]="Icon.Close"
+              [size]="8" />
+    </v-button>
 
-      <v-button class="v-primary"
-                [borderRadius]="7"
-                [padding]="3">
-        Rounded Button
-      </v-button>
+    <v-button class="v-primary"
+              [borderRadius]="7"
+              [padding]="3">
+      Rounded Button
+    </v-button>
 
-      <v-button class="v-raised"
-                [width]="'200px'">
-        Full Width
-      </v-button>
+    <v-button class="v-raised"
+              [width]="'200px'">
+      Full Width
+    </v-button>
 
-      <v-button class="v-link v-link-static">
-        No color change on link hover
-      </v-button>
-    </div>
-  </section>
-</ng-template>
+    <v-button class="v-link v-link-static">
+      No color change on link hover
+    </v-button>
+  </div>
+</section>

@@ -1,6 +1,6 @@
 # UiKit Showcase
 
-<h2><a href="https://vanvakarian.github.io/ui-kit-showcase/">🚀 Live Demo</a></h2>
+<h2><a href="https://vslav-dev.github.io/ui-kit-showcase/">🚀 Live Demo</a></h2>
 
 ## Installation
 
@@ -10,10 +10,10 @@ This project uses git submodules to integrate UI Kit components.
 
 ```bash
 # Clone with submodule
-git clone --recurse-submodules git@github.com:VanVakarian/ui-kit-showcase.git
+git clone --recurse-submodules git@github.com:vslav-dev/ui-kit-showcase.git
 
 # Or, if already cloned without submodule
-git clone git@github.com:VanVakarian/ui-kit-showcase.git
+git clone git@github.com:vslav-dev/ui-kit-showcase.git
 cd ui-kit-showcase
 git submodule init
 git submodule update
@@ -45,5 +45,5 @@ npm run build
 
 ## Structure
 
-- `src/ui-kit/` - git submodule with UI Kit components (repository: [angular-ui-kit](https://github.com/VanVakarian/angular-ui-kit))
+- `src/ui-kit/` - git submodule with UI Kit components (repository: [angular-ui-kit](https://github.com/vslav-dev/angular-ui-kit))
 - `src/app/` - showcase application demonstrating UI Kit components
